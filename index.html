@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiji Campus Bus & Weather Dashboard</title>
+
+<style>
+    /* General page styling */
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f8fb;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #005b96;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .section {
+        margin-bottom: 25px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: #0077cc;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #005fa3;
+    }
+
+    #result,
+    #weatherBox {
+        margin-top: 15px;
+        padding: 15px;
+        background: #eef6ff;
+        border-left: 5px solid #0077cc;
+        border-radius: 5px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Fiji Campus Bus & Weather Dashboard</h1>
+
+    <!-- Bus Fare Calculator Section -->
+    <div class="section">
+        <label for="budget">Enter Bus Fare Budget (FJD):</label>
+
+        <input
+            type="number"
+            id="budget"
+            placeholder="Example: 15"
+            min="0"
+            step="0.01">
+
+        <button onclick="calculateRides()">
+            Calculate Bus Rides
+        </button>
+
+        <div id="result"></div>
+    </div>
+
+    <!-- Weather Display Section -->
+    <div class="section">
+        <h2>Today's Weather - Nadi</h2>
+
+        <div id="weatherBox">
+            <strong>Forecast:</strong><br>
+            🌤 Mostly Sunny<br>
+            🌡 Temperature: 30°C<br>
+            💨 Wind: 18 km/h<br>
+            🌧 Chance of Rain: 20%
+        </div>
+    </div>
+
+</div>
+
+<script>
+/*
+    This function calculates how many bus rides
+    a student can afford.
+
+    Assumption:
+    - One bus ride costs FJD $1.50.
+*/
+
+function calculateRides() {
+
+    // Get the user's input
+    let budget = document.getElementById("budget").value;
+    let result = document.getElementById("result");
+
+    // Check if the input is empty, not a number, or negative
+    if (budget === "" || isNaN(budget) || Number(budget) < 0) {
+        result.style.color = "red";
+        result.innerHTML = "Please enter a valid positive dollar amount.";
+        return;
+    }
+
+    // Convert the input to a number
+    budget = parseFloat(budget);
+
+    // Cost per bus ride
+    const fare = 1.50;
+
+    // Calculate the number of rides
+    let rides = Math.floor(budget / fare);
+
+    // Display the result in normal text
+    result.style.color = "black";
+    result.innerHTML =
+        `With FJD $${budget.toFixed(2)}, you can afford <strong>${rides}</strong> bus ride(s).`;
+}
+
+/*
+    The weather information above is static
+    (hard-coded) for demonstration purposes.
+
+    It currently displays a sample weather
+    forecast for Nadi.
+
+    In a real application, you could retrieve
+    live weather data using a weather API such
+    as OpenWeatherMap or WeatherAPI.
+*/
+/*
+    The weather information above is static
+    (hard-coded) for demonstration purposes.
+
+    It currently displays a sample weather
+    forecast for Nadi.
+
+    In a real application, you could retrieve
+    live weather data using a weather API such
+    as OpenWeatherMap or WeatherAPI.
+*/
+</script>
+
+</body>
+</html>
